@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Missão Planeta - Aquecimento Global</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#67d1ff,#9be15d);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+/* ===========================
+   TELA INICIAL
+=========================== */
+
+.tela-inicial{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#67d1ff,#9be15d);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.inicio-box{
+background:white;
+width:90%;
+max-width:550px;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+animation:aparecer .8s ease;
+}
+
+@keyframes aparecer{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.inicio-box h1{
+color:#2e7d32;
+margin:20px 0;
+font-size:42px;
+}
+
+.inicio-box p{
+font-size:20px;
+color:#555;
+line-height:1.7;
+margin-bottom:35px;
+}
+
+.btn-iniciar{
+padding:18px 35px;
+font-size:22px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn-iniciar:hover{
+background:#1b5e20;
+transform:scale(1.05);
+}
+
+.container{
+background:white;
+width:100%;
+max-width:700px;
+border-radius:20px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+text-align:center;
+display:none;
+}
+
+h1{
+color:#2e7d32;
+margin-bottom:10px;
+}
+
+.sub{
+color:#555;
+margin-bottom:30px;
+}
+
+.planeta{
+font-size:90px;
+transition:.4s;
+margin-bottom:15px;
+}
+
+.barra{
+width:100%;
+height:22px;
+background:#ddd;
+border-radius:30px;
+overflow:hidden;
+margin:20px 0;
+}
+
+.progresso{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#43a047,#81c784);
+transition:.5s;
+}
+
+.status{
+font-weight:bold;
+margin-bottom:20px;
+color:#2e7d32;
+}
+
+.pergunta{
+font-size:24px;
+margin-bottom:25px;
+font-weight:bold;
+}
+
+.botoes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+button{
+padding:18px;
+border:none;
+border-radius:12px;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.04);
+}
+
+.certo{
+background:#43a047;
+color:white;
+}
+
+.errado{
+background:#e53935;
+color:white;
+}
+
+.mensagem{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+min-height:40px;
+}
+
+.reiniciar{
+margin-top:30px;
+display:none;
+background:#1976d2;
+color:white;
+}
+
+#som{
+position:absolute;
+top:20px;
+right:20px;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#2e7d32;
+color:white;
+cursor:pointer;
+}
+
+@media(max-width:600px){
+
+.planeta{
+font-size:70px;
+}
+
+.pergunta{
+font-size:20px;
+}
+
+.botoes{
+grid-template-columns:1fr;
+}
+
+button{
+font-size:17px;
+}
+
+.inicio-box h1{
+font-size:34px;
+}
+
+.inicio-box p{
+font-size:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===========================
+TELA INICIAL
+=========================== -->
+
+<div id="telaInicial" class="tela-inicial">
+
+<div class="inicio-box">
+
+<div class="planeta">🌍</div>
+
+<h1>Missão Planeta</h1>
+
+<p>
+O planeta está precisando da sua ajuda!
+<br><br>
+Você deverá cumprir pequenas missões e escolher as melhores atitudes para combater o aquecimento global.
+<br><br>
+Cada escolha correta deixa o planeta mais saudável.
+</p>
+
+<button id="btnIniciar" class="btn-iniciar">
+🚀 Iniciar Missão
+</button>
+
+</div>
+
+</div>
+
+<!-- ===========================
+JOGO
+=========================== -->
+
+<div class="container" id="jogo">
+
+<div id="emoji" class="planeta">🌍</div>
+
+<h1>Missão Planeta</h1>
+
+<div class="sub">
+Ajude o planeta tomando boas decisões.
+</div>
+
+<div class="barra">
+<div class="progresso" id="barra"></div>
+</div>
+
+<div class="status">
+❤️ Saúde do planeta:
+<span id="porcentagem">0%</span>
+</div>
+
+<div id="pergunta" class="pergunta"></div>
+
+<div id="botoes" class="botoes"></div>
+
+<div id="mensagem" class="mensagem"></div>
+
+<button class="reiniciar" id="reiniciar">
+Jogar Novamente
+</button>
+
+<button id="som">
+🔊 Música
+</button>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+const missoes=[
+
+{
+pergunta:"🔥 O planeta está muito quente! O que você faz?",
+opcoes:[
+{
+texto:"🌳 Plantar árvores",
+correta:true
+},
+{
+texto:"🔥 Fazer queimadas",
+correta:false
+}
+]
+},
+
+{
+pergunta:"🏫 Como você vai para a escola?",
+opcoes:[
+{
+texto:"🚲 Bicicleta",
+correta:true
+},
+{
+texto:"🚗 Carro para um trajeto curto",
+correta:false
+}
+]
+},
+
+{
+pergunta:"🚰 A torneira ficou aberta...",
+opcoes:[
+{
+texto:"💧 Fechar",
+correta:true
+},
+{
+texto:"🚰 Deixar aberta",
+correta:false
+}
+]
+}
+
+];
+
+let etapa=0;
+let pontos=0;
+
+const pergunta=document.getElementById("pergunta");
+const botoes=document.getElementById("botoes");
+const mensagem=document.getElementById("mensagem");
+const barra=document.getElementById("barra");
+const porcentagem=document.getElementById("porcentagem");
+const emoji=document.getElementById("emoji");
+const reiniciar=document.getElementById("reiniciar");
+
+const telaInicial=document.getElementById("telaInicial");
+const jogo=document.getElementById("jogo");
+const btnIniciar=document.getElementById("btnIniciar");
+
+function carregar(){
+
+mensagem.innerHTML="";
+
+let atual=missoes[etapa];
+
+pergunta.innerHTML="Missão "+(etapa+1)+"<br><br>"+atual.pergunta;
+
+botoes.innerHTML="";
+
+atual.opcoes.forEach(op=>{
+
+let btn=document.createElement("button");
+
+btn.innerHTML=op.texto;
+
+btn.className=op.correta ? "certo" : "errado";
+
+btn.onclick=()=>responder(op.correta);
+
+botoes.appendChild(btn);
+
+});
+
+}
+
+function responder(correta){
+
+if(correta){
+
+mensagem.innerHTML="🌎 Muito bem! Você ajudou o planeta!";
+
+pontos++;
+
+}else{
+
+mensagem.innerHTML="😢 Essa atitude prejudica o planeta.";
+
+}
+
+let progresso=(pontos/missoes.length)*100;
+
+barra.style.width=progresso+"%";
+
+porcentagem.innerHTML=Math.round(progresso)+"%";
+
+setTimeout(()=>{
+
+etapa++;
+
+if(etapa<missoes.length){
+
+carregar();
+
+}else{
+
+fim();
+
+}
+
+},1400);
+
+}
+
+function fim(){
+
+pergunta.innerHTML="Fim do jogo!";
+
+botoes.innerHTML="";
+
+if(pontos===missoes.length){
+
+emoji.innerHTML="🥳🌎";
+
+mensagem.innerHTML="<span style='color:#2e7d32;'>Parabéns! O planeta ficou saudável graças às suas escolhas!</span>";
+
+}else{
+
+emoji.innerHTML="😔🌍";
+
+mensagem.innerHTML="<span style='color:#d32f2f;'>Você acertou "+pontos+" de "+missoes.length+" missões.<br>Tente novamente para salvar o planeta!</span>";
+
+}
+
+reiniciar.style.display="inline-block";
+
+}
+
+reiniciar.onclick=function(){
+
+etapa=0;
+
+pontos=0;
+
+barra.style.width="0%";
+
+porcentagem.innerHTML="0%";
+
+emoji.innerHTML="🌍";
+
+reiniciar.style.display="none";
+
+carregar();
+
+};
+
+btnIniciar.onclick=function(){
+
+telaInicial.style.display="none";
+
+jogo.style.display="block";
+
+carregar();
+
+};
+
+const musica=document.getElementById("musica");
+const botao=document.getElementById("som");
+
+let tocando=false;
+
+botao.onclick=function(){
+
+if(!tocando){
+
+musica.play();
+
+botao.innerHTML="🔇 Parar Música";
+
+}else{
+
+musica.pause();
+
+botao.innerHTML="🔊 Música";
+
+}
+
+tocando=!tocando;
+
+};
+
+</script>
+
+</body>
+</html>
